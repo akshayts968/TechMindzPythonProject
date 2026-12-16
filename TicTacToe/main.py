@@ -9,9 +9,10 @@ tictactoe = [
 
 
 count = 0
-
+status = False
 def reset():
-    global count
+    global count,status
+    status = False
     count = 0
     return [
     [" "," "," "],
@@ -38,11 +39,10 @@ def printTicTacToe():
 
 # class TicTacToe(Exception):
 
-status = False
+
 def checkWin():
     global status,player1,player2
     for index in range(3):
-        
         if "".join(tictactoe[index]) == "XXX":
             print("Player 1 Won")
             player1+=1
@@ -134,8 +134,9 @@ def Player(id):
         checkBoxNum = BoxNumberValidation(val)
         if checkBoxNum:
             checkBoxNum = isBoxFree(int(val),id)
-            return 
-while True:
+            return
+def mainGame():
+    global player2,player1,count,status
     if player1  or player2:
         print(f"Score Board\nPlayer 1 : {player1}\nPlayer 2 :{player2}")
     print("This is a 2 Player Game")
@@ -148,34 +149,15 @@ while True:
                 print("Its a Draw")
                 break
         Player(0)
-        # checkBoxNum = None
-        # while not checkBoxNum:
-        #     # if checkBoxNum == False:
-        #     #     print("")
-        #     print("Player 1")
-        #     val = input("Enter the Box Number from 1 - 9: ")
-        #     checkBoxNum = BoxNumberValidation(val)
-        #     if checkBoxNum:
-        #         checkBoxNum = isBoxFree(int(val),1)
-        #     if status == True:
-        #         break
-        # checkBoxNum = None
-        # if status:
-        #     break
-        # while not checkBoxNum:
-        #     print("Player 2")
-        #     val = input("Enter the Box Number from 1 - 9: ")
-        #     checkBoxNum = BoxNumberValidation(val)
-        #     if checkBoxNum:
-        #         checkBoxNum = isBoxFree(int(val),0)
-        #     if status == True:
-        #         break
         if status:
                 break
         print(count)
         if count == 9:
                 print("Its a Draw")
                 break
+            
+while True:
+    mainGame()
     choice = "0"
     while True:
         choice = input("1.Restart\n2.Exit\n")
