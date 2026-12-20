@@ -1,5 +1,8 @@
 from auth.auth import registration,login
-from books.book_inp import add_book,view_all_books,update_book,delete_book
+from auth.auth_db import logout
+from books.book_inp import add_book,view_all_books,update_book,delete_book,search_book
+from borrow.borrow_inp import view_all_borrow,borrow_book
+from user.user_inp import view_all_members
 import author 
         
 def main():
@@ -19,7 +22,7 @@ def main():
     if author.current_user:
         while True:
             choice = ""
-            if author.current_user.get("role") == "admin":
+            if author.current_user and author.current_user[2] == "admin":
                 print("Admin Menu (Logged in as: admin)")
                 choice = input("""Enter your choice\n
                                1.Add Book\n
@@ -28,9 +31,8 @@ def main():
                                4.Delete Book\n
                                5.View All Borrow Records\n
                                6.View All Memebrs\n
-                               7.Browse All Books\n
-                               8.Search Books\n
-                               9.Logout""")
+                               7.Search Books\n
+                               8.Logout""")
                 if choice == "1":
                     add_book()
                 elif choice == "2":
@@ -39,7 +41,17 @@ def main():
                     update_book()
                 elif choice == "4":
                     delete_book()
-            elif author.current_user.get("role") == "member":
+                elif choice == "5":
+                    view_all_borrow()
+                elif choice == "6":
+                    view_all_members()
+                elif choice == "7":
+                    search_book()
+                elif choice == "8":
+                    logout()
+                else:
+                    print("Invalid Choice")
+            elif author.current_user and author.current_user[2] == "admin":
                 choice = input("""Enter your Choice\n
                                 1.Browse All Books\n
                                 2.Search Books\n
@@ -47,3 +59,16 @@ def main():
                                 4.Return a Book\n
                                 5.My Borrow History\n
                                 6.Logout\n""")
+                
+                if choice == "1":
+                    view_all_books()
+                elif choice == "2":
+                    search_book()
+                elif choice == "3":
+                    borrow_book()
+                elif choice == "4":
+                    delete_book()
+                elif choice == "5":
+                    view_all_books()
+                elif choice == "6":
+                    logout()

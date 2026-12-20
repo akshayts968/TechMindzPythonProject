@@ -82,3 +82,30 @@ def delete_book_db(key,status):
     except Exception as e:
         print(f"An error occured while Deleting book db {e}")
         return False
+
+
+
+
+
+def search_book_db(title="",author="",isbn=""):
+    filters = {
+        "title": title,
+        "author": author,
+        "isbn": isbn,
+    }
+    active = {k: v for k, v in filters.items() if v}
+
+    if not active:
+        return []
+
+    where_clause = " OR ".join(f"{k} = ?" for k in active.keys())
+    values = tuple(active.values())
+
+    try:
+        cursor.execute(f"SELECT * FROM books WHERE {where_clause}", values)
+        return cursor.fetchall()
+    except Exception as e:
+        print(f"Error searching books: {e}")
+        return []
+
+

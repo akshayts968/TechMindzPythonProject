@@ -1,4 +1,4 @@
-from book_db import add_book_db,view_all_books_db,update_book_db,is_book_exists_db,delete_book_db
+from book_db import add_book_db,view_all_books_db,update_book_db,is_book_exists_db,delete_book_db,search_book_db
 
 
 def is_greater_than_zero(data):
@@ -151,3 +151,39 @@ def delete_book():
                 continue
         else:
             print(f"You entered a Wrong {"Id" if status else "ISBN"}")
+
+
+
+def search_book():
+    while True:
+        choice = input("Search Book by:\n1. Title\n2. Author\n3. ISBN\n4. Exist\nEnter your choice: ").strip()
+        title = ""
+        author = ""
+        isbn = ""
+        books = ""
+        if choice == '1':
+            while not title:
+                title = input("Enter book title: ").strip()
+            books = search_book_db(title=title)
+        elif choice == '2':
+            while not author:
+                author = input("Enter author name: ").strip()
+            books = search_book_db(author=author)
+        elif choice == '3':
+            while not isbn:
+                isbn = input("Enter ISBN: ").strip()
+            books = search_book_db(isbn=isbn)
+        elif choice == '4':
+            print("Search Cancelled")
+            break
+        else:
+            print("Invalid choice. Please enter 1, 2, 3, or 4.")
+            continue
+
+        if not books:
+            print("No books found matching your search.")
+            continue
+
+        print(f"\nFound {len(books)} book(s):")
+        for book in books:
+            print(book)

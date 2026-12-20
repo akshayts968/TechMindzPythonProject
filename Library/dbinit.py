@@ -7,7 +7,7 @@ cursor.execute('''
 CREATE TABLE IF NOT EXISTS users (
 user_id INTEGER PRIMARY KEY AUTOINCREMENT,
 username VARCHAR(20) UNIQUE NOT NULL,
-password VARCHAR(20) NOT NULL,
+password TEXT NOT NULL,
 role VARCHAR(8) NOT NULL CHECK(role IN ('admin', 'member')),
 created_at TEXT DEFAULT CURRENT_DATE
 )

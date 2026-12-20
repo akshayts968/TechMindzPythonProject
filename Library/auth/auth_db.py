@@ -1,6 +1,42 @@
 import sqlite3
+from ..author import author
 conn = sqlite3.connect("library.db")
 cursor = conn.cursor()
+
+def admin_required(func):
+    def wrapper(*args, **kwargs):
+        user = author.current_user
+
+        if not user:
+            print("Access denied: Please log in first.")
+            return None
+
+        role = user[2]
+    
+        if role != "admin":
+            print("Access denied: Admin privileges required.")
+            return None
+        return func(*args, **kwargs)
+
+    return wrapper
+
+def login_required(func):
+    def wrapper(*args, **kwargs):
+        user = author.current_user
+
+        if not user:
+            print("Access denied: Please log in first.")
+            return None
+
+        role = user[2]
+    
+        if role not in ["admin","member"]:
+            print("Access denied: Invalid user role.")
+            return None
+        return func(*args, **kwargs)
+
+    return wrapper
+
 
 def registrationdb(userdata):
     username = userdata.get("username")
@@ -28,10 +64,15 @@ def logindb(userdata):
         return None
     try:
         cursor.execute('''
-        SELECT * FROM users WHERE username = ? AND password = ?
+        SELECT user_id,username,role,created_at FROM users WHERE username = ? AND password = ?
         ''',(username, password))
         return cursor.fetchone()
     except Exception as e:
         print(f"Error Occured in Login DataBase {e}")
         return False
-    
+
+
+@login_required    
+def logout():
+    author.current_user = None
+    print("Logged out successfully.")
