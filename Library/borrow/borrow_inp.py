@@ -1,4 +1,4 @@
-from borrow_db import view_all_borrow_db,borrow_book_db,borrow_book_available_db
+from borrow.borrow_db import view_all_borrow_db,borrow_book_db,borrow_book_available_db
 def view_all_borrow():
     borrow_records = view_all_borrow_db()
     if borrow_records:

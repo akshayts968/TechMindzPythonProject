@@ -1,8 +1,8 @@
-from book_db import add_book_db,view_all_books_db,update_book_db,is_book_exists_db,delete_book_db,search_book_db
+from books.book_db import add_book_db,view_all_books_db,update_book_db,is_book_exists_db,delete_book_db,search_book_db
 
 
 def is_greater_than_zero(data):
-    if data.isdigit() and data > 0:
+    if data.isdigit() and int(data) > 0:
         return True
     print("Enter an Integer Greater than 0") 
     return False
@@ -115,8 +115,8 @@ def update_book():
             #     while not available_copies:
             #         available_copies = input("Update Available Copies").strip()
             if choice =="6":
-                final_check = final_check()
-                if final_check:
+                confirmed  = final_check()
+                if confirmed :
                     book = {
                                 "title":title,
                                 "author":author,
@@ -124,7 +124,7 @@ def update_book():
                                 "total_copies":total_copies,
                             }
                     update_book_db(book,key,status)
-                elif final_check == None:
+                elif confirmed  == None:
                     pass
                 else:
                     continue
@@ -150,7 +150,7 @@ def delete_book():
             else:
                 continue
         else:
-            print(f"You entered a Wrong {"Id" if status else "ISBN"}")
+            print(f"You entered a Wrong {'Id' if status else 'ISBN'}")
 
 
 

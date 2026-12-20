@@ -1,5 +1,5 @@
 import sqlite3
-from ..auth import admin_required
+from auth.auth_db import admin_required
 conn = sqlite3.connect("library.db")
 cursor = conn.cursor()
 

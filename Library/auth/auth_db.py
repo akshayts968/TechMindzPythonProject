@@ -1,5 +1,5 @@
 import sqlite3
-from ..author import author
+import author
 conn = sqlite3.connect("library.db")
 cursor = conn.cursor()
 
@@ -39,8 +39,8 @@ def login_required(func):
 
 
 def registrationdb(userdata):
-    username = userdata.get("username")
-    password = userdata.get("password")
+    username = userdata.get("username").strip()
+    password = userdata.get("password").strip()
     if not username or not password:
             return None
     role = "member"
@@ -54,6 +54,7 @@ def registrationdb(userdata):
         print(f"{role} created Successfully")
         return True
     except Exception as e:
+        conn.rollback()
         print("An error occured in Registration DataBase")
         return False
 
@@ -76,3 +77,6 @@ def logindb(userdata):
 def logout():
     author.current_user = None
     print("Logged out successfully.")
+
+
+

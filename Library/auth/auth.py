@@ -1,4 +1,4 @@
-from auth_db import registrationdb,logindb
+from auth.auth_db import registrationdb,logindb
 import author 
 def registration():
     userdata = {}
@@ -6,17 +6,17 @@ def registration():
         username = ""
         password = ""
         while not username:
-            username = input("Enter your Username")
+            username = input("Enter your Username").strip()
             if not username:
                 print("Username is empty")
         while not password:
-            password = input("Enter your Password")
+            password = input("Enter your Password").strip()
             if not password:
                 print("Password is empty")
         userdata["username"] = username
         userdata["password"] = password
         # status = registration(userdata)
-        if not registration(userdata):
+        if not registrationdb(userdata):
             print("Username already in use")
         else:
             break
@@ -29,11 +29,11 @@ def login():
         username = ""
         password = ""
         while not username:
-            username = input("Enter your Username")
+            username = input("Enter your Username").strip()
             if not username:
                 print("Username is empty")
         while not password:
-            password = input("Enter your Password")
+            password = input("Enter your Password").strip()
             if not password:
                 print("Password is empty")
         userdata["username"] = username

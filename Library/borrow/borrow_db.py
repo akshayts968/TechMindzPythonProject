@@ -1,5 +1,5 @@
 import sqlite3
-from auth.auth import author
+import author
 from auth.auth_db import login_required
 conn = sqlite3.connect("library.db")
 cursor = conn.cursor()
@@ -87,7 +87,9 @@ def borrow_book_available_db(key,status):
     else:
         try:
             cursor.execute(f"SELECT * FROM books WHERE isbn = ?", (key,))
-            book = cursor.fetchone()
+            book = cursor.fetchone()            
+            if book is None:
+                return None
             available_copies = book[5]
             if available_copies > 0:
                 return True
