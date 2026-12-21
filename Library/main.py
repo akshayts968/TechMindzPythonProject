@@ -68,7 +68,7 @@ def main():
                     elif choice == "3":
                         borrow_book()
                     elif choice == "4":
-                        delete_book()
+                        delete_book() # Not Done yet
                     elif choice == "5":
                         view_all_books()
                     elif choice == "6":
