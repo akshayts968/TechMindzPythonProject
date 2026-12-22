@@ -70,7 +70,7 @@ def main():
                     elif choice == "4":
                         delete_book() # Not Done yet
                     elif choice == "5":
-                        view_all_books()
+                        view_all_books() # Not Done yet
                     elif choice == "6":
                         logout()
                         break
