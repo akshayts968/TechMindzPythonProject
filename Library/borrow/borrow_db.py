@@ -1,25 +1,30 @@
 import sqlite3
 import author
 from auth.auth_db import login_required
+
 conn = sqlite3.connect("library.db")
 cursor = conn.cursor()
 
+
 def view_all_borrow_db():
+    #Return all rows from borrow_records, or False if empty.
     try:
         cursor.execute(
-        f'''
-        SELECT * FROM borrow_records
-        '''
+            '''
+            SELECT * FROM borrow_records
+            '''
         )
         all_borrow = cursor.fetchall()
         if all_borrow:
-                return all_borrow
+            return all_borrow
         return False
-    except Exception as e:
-        pass
+    except Exception:
+        return False
+
 
 @login_required
-def borrow_book_db(key,status):
+def borrow_book_db(key, status):
+    #Borrow a book and decrement its available_copies by 1.
     user_id = author.current_user[0]
     col = "book_id" if status else "isbn"
 
@@ -39,6 +44,7 @@ def borrow_book_db(key,status):
             print("No copies currently available.")
             return False
 
+        # Record the borrow and decrement available copies in one transaction
         cursor.execute(
             '''
             INSERT INTO borrow_records (user_id, book_id)
@@ -66,37 +72,16 @@ def borrow_book_db(key,status):
         return False
 
 
-
-
-def borrow_book_available_db(key,status):
-    if status:
-        try:
-            cursor.execute(f"SELECT * FROM books WHERE book_id = ?", (key,))
-            book = cursor.fetchone()
-            if book is None:
-                return None
-            total_copies = book[4] 
-            available_copies = book[5]
-            if available_copies > 0:
-                return True
-            else:
-                return False
-        except Exception as e:
-            print(f"Error searching books: {e}")
-            return []
-    else:
-        try:
-            cursor.execute(f"SELECT * FROM books WHERE isbn = ?", (key,))
-            book = cursor.fetchone()            
-            if book is None:
-                return None
-            available_copies = book[5]
-            if available_copies > 0:
-                return True
-            else:
-                return False
-        except Exception as e:
-            print(f"Error searching books: {e}")
-            return []
-
-    
+def borrow_book_available_db(key, status):
+    #Check whether a book exists and has available copies.
+    col = "book_id" if status else "isbn"
+    try:
+        cursor.execute(f"SELECT * FROM books WHERE {col} = ?", (key,))
+        book = cursor.fetchone()
+        if book is None:
+            return None
+        available_copies = book[5]
+        return available_copies > 0
+    except Exception as e:
+        print(f"Error searching books: {e}")
+        return []

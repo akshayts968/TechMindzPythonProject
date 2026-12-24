@@ -1,5 +1,8 @@
-from borrow.borrow_db import view_all_borrow_db,borrow_book_db,borrow_book_available_db
+from borrow.borrow_db import view_all_borrow_db, borrow_book_db, borrow_book_available_db
+
+
 def view_all_borrow():
+    #Display all borrow records.
     borrow_records = view_all_borrow_db()
     if borrow_records:
         print("The Borrow Records")
@@ -8,10 +11,10 @@ def view_all_borrow():
         print("NO BORROW RECORDS")
 
 
-
 def borrow_book():
+    #Prompt the user to borrow a book by ID or ISBN.
     while True:
-        choice = input("Enter your choice\n1.Borrow by id\n2.Borrow by ISBN\n3.Exit").strip()
+        choice = input("Enter your choice\n1. Borrow by ID\n2. Borrow by ISBN\n3. Exit\n").strip()
         if choice == "1":
             is_by_id = True
             label = "ID"
