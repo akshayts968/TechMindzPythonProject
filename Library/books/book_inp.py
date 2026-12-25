@@ -74,8 +74,11 @@ def view_all_books():
     #Display all books in the library.#
     books = view_all_books_db()
     if books:
-        print("ALL BOOKS")
-        print(books)
+        print("\nALL BOOKS")
+        print("-" * 70)
+        for book in books:
+            print(f"ID: {book[0]} | Title: {book[1]} | Author: {book[2]} | ISBN: {book[3]} | Copies: {book[5]}/{book[4]}")
+        print("-" * 70)
     else:
         print("No Books in the Library")
 
@@ -186,5 +189,7 @@ def search_book():
             continue
 
         print(f"\nFound {len(books)} book(s):")
+        print("-" * 70)
         for book in books:
-            print(book)
+            print(f"ID: {book[0]} | Title: {book[1]} | Author: {book[2]} | ISBN: {book[3]} | Copies: {book[5]}/{book[4]}")
+        print("-" * 70)

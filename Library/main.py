@@ -1,7 +1,7 @@
 from auth.auth import registration, login
 from auth.auth_db import logout
 from books.book_inp import add_book, view_all_books, update_book, delete_book, search_book
-from borrow.borrow_inp import view_all_borrow, borrow_book
+from borrow.borrow_inp import view_all_borrow, borrow_book, return_book, my_borrow_history
 from user.user_inp import view_all_members
 import author
 
@@ -74,9 +74,9 @@ def main():
                     elif choice == "3":
                         borrow_book()
                     elif choice == "4":
-                        print("Return a Book is not implemented yet.")
+                        return_book()
                     elif choice == "5":
-                        print("My Borrow History is not implemented yet.")
+                        my_borrow_history()
                     elif choice == "6":
                         logout()
                         break

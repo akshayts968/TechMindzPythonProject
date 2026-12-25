@@ -1,18 +1,28 @@
-from borrow.borrow_db import view_all_borrow_db, borrow_book_db, borrow_book_available_db
+from borrow.borrow_db import (
+    view_all_borrow_db,
+    borrow_book_db,
+    borrow_book_available_db,
+    my_borrow_history_db,
+    return_book_db,
+)
 
 
 def view_all_borrow():
-    #Display all borrow records.
+    """Display all borrow records."""
     borrow_records = view_all_borrow_db()
     if borrow_records:
-        print("The Borrow Records")
-        print(borrow_records)
+        print("\nALL BORROW RECORDS")
+        print("-" * 80)
+        for r in borrow_records:
+            ret_date = r[3] if r[3] else "Not returned"
+            print(f"Record ID: {r[0]} | User ID: {r[5]} | Book ID: {r[6]} | Borrowed: {r[1]} | Due: {r[2]} | Returned: {ret_date} | Status: {r[4]}")
+        print("-" * 80)
     else:
         print("NO BORROW RECORDS")
 
 
 def borrow_book():
-    #Prompt the user to borrow a book by ID or ISBN.
+    """Prompt the user to borrow a book by ID or ISBN."""
     while True:
         choice = input("Enter your choice\n1. Borrow by ID\n2. Borrow by ISBN\n3. Exit\n").strip()
         if choice == "1":
@@ -41,3 +51,44 @@ def borrow_book():
             print(f"No book in database with this {label}.")
         else:
             print("Book not available as all copies are already borrowed.")
+
+
+def my_borrow_history():
+    """Display borrow history for the currently logged-in member."""
+    history = my_borrow_history_db()
+    if history:
+        print("\nMY BORROW HISTORY")
+        print("-" * 80)
+        for r in history:
+            ret_date = r[4] if r[4] else "Not returned"
+            print(f"Record ID: {r[0]} | Title: {r[1]} | Borrowed: {r[2]} | Due: {r[3]} | Returned: {ret_date} | Status: {r[5]}")
+        print("-" * 80)
+    else:
+        print("NO BORROW HISTORY")
+
+
+def return_book():
+    """Prompt the member for a borrow record ID and return the book."""
+    while True:
+        history = my_borrow_history_db()
+        if not history:
+            print("You have no borrowed books to return.")
+            break
+
+        print("\nMY BORROW HISTORY")
+        print("-" * 80)
+        for r in history:
+            ret_date = r[4] if r[4] else "Not returned"
+            print(f"Record ID: {r[0]} | Title: {r[1]} | Borrowed: {r[2]} | Due: {r[3]} | Returned: {ret_date} | Status: {r[5]}")
+        print("-" * 80)
+
+        choice = input("Enter the Record ID to return (or 'q' to exit): ").strip()
+        if choice.lower() == "q":
+            print("Return cancelled.")
+            break
+        if not choice.isdigit():
+            print("Please enter a valid numeric Record ID.")
+            continue
+
+        if return_book_db(int(choice)):
+            break

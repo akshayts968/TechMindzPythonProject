@@ -33,4 +33,4 @@ A simple command-line Library Management System built with Python and SQLite for
 ### Quick Menu Guide
 - **Start Menu:** `1` Register | `2` Login | `3` Exit
 - **Admin Menu:** `1` Add Book | `2` View All Books | `3` Update Book | `4` Delete Book | `5` View All Borrow Records | `6` View All Members | `7` Search Books | `8` Logout
-- **Member Menu:** `1` Browse All Books | `2` Search Books | `3` Borrow a Book | `4` Return a Book *(coming soon)* | `5` My Borrow History *(coming soon)* | `6` Logout
+- **Member Menu:** `1` Browse All Books | `2` Search Books | `3` Borrow a Book | `4` Return a Book | `5` My Borrow History | `6` Logout
