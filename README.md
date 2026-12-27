@@ -1,6 +1,6 @@
 # TechMindzPythonProject
 
-A collection of Python mini-projects built during the Python Core training program at Techmindz, Carnival Infopark, Kochi.
+A collection of Python mini-projects built during the Python Core training program at Techmindz, Carnival Infopark,Kochi.
 
 ## 📁 Repository Structure
 
