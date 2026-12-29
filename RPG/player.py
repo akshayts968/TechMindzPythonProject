@@ -1,4 +1,5 @@
 class Player:
+    # Base player class with default stats and inventory
     def __init__(self):
         self.name = None
         self.cls = None
@@ -22,6 +23,7 @@ class Player:
 
 
 class Warrior(Player):
+    # Tanky melee class with high HP and defense
     def __init__(self, name):
         super().__init__()
         self.name = name
@@ -36,6 +38,7 @@ class Warrior(Player):
 
 
 class Mage(Player):
+    # Magic class with high mana and attack
     def __init__(self, name):
         super().__init__()
         self.name = name
@@ -50,6 +53,7 @@ class Mage(Player):
 
 
 class Archer(Player):
+    # Balanced class with high crit chance
     def __init__(self, name):
         super().__init__()
         self.name = name
@@ -64,6 +68,7 @@ class Archer(Player):
 
 
 class Assassin(Player):
+    # Fast attacker with low HP and very high crit chance
     def __init__(self, name):
         super().__init__()
         self.name = name

@@ -1,3 +1,4 @@
+# Rarity tiers: [color, stat multiplier, crit resistance]
 armor_dict = {
     "common": ["White", 1.0, 0],
     "uncommon": ["Green", 1.1, 2],
@@ -10,6 +11,7 @@ armor_dict = {
 
 
 class Armor:
+    # Armor piece with defense, HP, and mana bonuses
     def __init__(self, name, rank, base_defense, base_hp, base_mana, price, required_level):
         
         self.name = name
@@ -24,6 +26,7 @@ class Armor:
         self.required_level = required_level
 
 
+# All armor sets in the game
 armor_pool = {
     "Cloth Tunic": Armor("Cloth Tunic", "common", 3, 15, 10, 20, 1),
     "Leather Armor": Armor("Leather Armor", "common", 5, 25, 5, 35, 3),

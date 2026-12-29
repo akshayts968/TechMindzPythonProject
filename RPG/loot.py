@@ -3,6 +3,7 @@ from weapon import weapon_pool
 from armor import armor_pool
 from inventory import Item
 
+# Drop chances by rarity (%)
 DROP_CHANCES = [
     ("legendary", 0.1),
     ("mythical", 0.9),
@@ -23,6 +24,7 @@ material_pool = [
 
 
 def roll_rarity(guaranteed_rare_plus=False):
+    # Pick a random rarity tier (bosses always drop Rare or better)
     if guaranteed_rare_plus:
         pool = [("legendary", 1), ("mythical", 4), ("epic", 15), ("super_rare", 30), ("rare", 50)]
         total = sum(w for _, w in pool)
@@ -44,6 +46,7 @@ def roll_rarity(guaranteed_rare_plus=False):
 
 
 def generate_loot(player, is_boss=False):
+    # Drop random gear and materials after winning a fight
     drops = []
     if is_boss or random.random() < 0.7:
         rank = roll_rarity(guaranteed_rare_plus=is_boss)

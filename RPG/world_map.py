@@ -1,3 +1,4 @@
+# Regions in unlock order
 REGIONS = [
     "Village",
     "Forest",
@@ -13,11 +14,13 @@ REGIONS = [
 
 
 def get_unlocked_regions(player):
+    # Village and Forest start unlocked, each boss unlocks the next region
     count = min(len(REGIONS), 2 + player.boss_defeated)
     return REGIONS[:count]
 
 
 def choose_region(player):
+    # Show world map and let player pick an unlocked region
     unlocked = get_unlocked_regions(player)
     print("\n=== WORLD MAP ===")
     for i, region in enumerate(REGIONS, 1):

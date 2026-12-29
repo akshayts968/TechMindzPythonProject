@@ -1,3 +1,4 @@
+# Rarity tiers: [color, damage multiplier, crit bonus]
 weapon_dict = {
     "common": ["White", 1.0, 0],
     "uncommon": ["Green", 1.1, 2],
@@ -10,6 +11,7 @@ weapon_dict = {
 
 
 class Weapon:
+    # Weapon item with damage scaled by rarity
     def __init__(self, name, rank, base_damage, price, required_level):
         self.rank = rank.lower()
         self.name = name
@@ -21,6 +23,7 @@ class Weapon:
         self.crit_bonus = weapon_dict[self.rank][2]
 
 
+# All weapons in the game
 weapon_pool = {
     "Wooden Sword": Weapon("Wooden Sword", "common", 10, 20, 1),
     "Rusty Axe": Weapon("Rusty Axe", "common", 12, 25, 2),

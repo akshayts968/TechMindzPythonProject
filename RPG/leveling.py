@@ -2,10 +2,12 @@ MAX_LEVEL = 100
 
 
 def exp_needed(level):
+    # EXP needed to reach the next level
     return level * 100
 
 
 def gain_exp(player, amount):
+    # Add EXP and level up until the current boss cap is hit
     level_cap = (player.boss_defeated + 1) * 10
     if level_cap > MAX_LEVEL:
         level_cap = MAX_LEVEL

@@ -1,4 +1,5 @@
 class Skill:
+    # Class skill with mana cost, damage multiplier, and optional effect
     def __init__(self, name, owner_class, mana_cost, damage_multiplier, effect=None, effect_chance=0, duration=0):
         self.name = name
         self.owner_class = owner_class
@@ -9,6 +10,7 @@ class Skill:
         self.duration = duration
 
 
+# Skills for each class
 skill_pool = {
     "Warrior": [
         Skill("Slash", "Warrior", 8, 1.3),

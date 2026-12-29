@@ -2,6 +2,7 @@ import time
 
 
 def main_menu():
+    # Print main menu and get player choice
     print("=========================")
     print("LEGENDS OF THE FORGOTTEN REALM")
     print("=========================")
@@ -13,6 +14,7 @@ def main_menu():
 
 
 def game_over_menu():
+    # Print game over menu and get player choice
     print("==================")
     print("GAME OVER")
     print("==================")
@@ -23,6 +25,7 @@ def game_over_menu():
 
 
 def victory_screen(player, start_time):
+    # Show final stats and score after beating the Ancient Demon King
     elapsed = int(time.time() - start_time)
     mins, secs = divmod(elapsed, 60)
 

@@ -49,13 +49,17 @@ def add_book():
                 total_copies = int(total_copies)
             else:
                 total_copies = ""
-        while not available_copies:
-            available_copies = input("Enter the no. of available copies: ").strip()
-            status = is_greater_than_zero(available_copies)
-            if status:
-                available_copies = int(available_copies)
-            else:
-                available_copies = ""
+        available_copies = None
+        while available_copies is None:
+            raw_avail = input("Enter the no. of available copies: ").strip()
+            if not raw_avail.isdigit():
+                print("Enter a non-negative integer.")
+                continue
+            val = int(raw_avail)
+            if val > total_copies:
+                print(f"Available copies cannot exceed total copies ({total_copies}).")
+                continue
+            available_copies = val
         book = {
             "book_name": book_name,
             "author": author,
@@ -88,14 +92,21 @@ def update_book():
     while True:
         key = ""
         while not key:
-            key = input("Enter the Book id or ISBN: ").strip()
-        status = is_greater_than_zero(key)
-        is_book_exist = is_book_exists_db(key)
-        if is_book_exist:
-            title = ""
-            author = ""
-            isbn = ""
-            total_copies = ""
+            key = input("Enter the Book id or ISBN (or 'q' to cancel): ").strip()
+        if key.lower() == "q":
+            return
+
+        status = key.isdigit() and int(key) > 0
+        if not is_book_exists_db(key):
+            print("Given Book id or ISBN is incorrect")
+            continue
+
+        title = ""
+        author = ""
+        isbn = ""
+        total_copies = ""
+
+        while True:
             choice = input(
                 "Enter your Choice\n"
                 "1. Update Title\n"
@@ -105,36 +116,51 @@ def update_book():
                 "5. Update No. of Available Copies\n"
                 "6. Save\n"
                 "7. Clear\n"
+                "8. Exit\n"
             ).strip()
             if choice == "1":
+                title = ""
                 while not title:
                     title = input("Enter new value for Title: ").strip()
-            if choice == "2":
+            elif choice == "2":
+                author = ""
                 while not author:
                     author = input("Enter new value for Author: ").strip()
-            if choice == "3":
+            elif choice == "3":
+                isbn = ""
                 while not isbn:
                     isbn = input("Enter new value for ISBN: ").strip()
-            if choice == "4":
-                while not total_copies:
-                    total_copies = input("Update Total Copies: ").strip()
-            if choice == "5":
+            elif choice == "4":
+                while True:
+                    raw_copies = input("Update Total Copies: ").strip()
+                    if is_greater_than_zero(raw_copies):
+                        total_copies = int(raw_copies)
+                        break
+            elif choice == "5":
                 print("Not able to update available copies")
-            if choice == "6":
-                confirmed = final_check()
-                if confirmed:
-                    book = {
-                        "title": title,
-                        "author": author,
-                        "isbn": isbn,
-                        "total_copies": total_copies,
-                    }
-                    update_book_db(book, key, status)
-                else:
+            elif choice == "6":
+                book = {
+                    "title": title,
+                    "author": author,
+                    "isbn": isbn,
+                    "total_copies": total_copies,
+                }
+                if not any(v != "" for v in book.values()):
+                    print("No changes to save.")
                     continue
-        else:
-            print("Given Book id or ISBN is incorrect")
-            continue
+                if final_check():
+                    update_book_db(book, key, status)
+                    return
+            elif choice == "7":
+                title = ""
+                author = ""
+                isbn = ""
+                total_copies = ""
+                print("Cleared pending changes.")
+            elif choice == "8":
+                return
+            else:
+                print("Invalid choice.")
 
 
 def delete_book():

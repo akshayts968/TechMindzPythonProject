@@ -1,3 +1,4 @@
+from dbinit import init_db
 from auth.auth import registration, login
 from auth.auth_db import logout
 from books.book_inp import add_book, view_all_books, update_book, delete_book, search_book
@@ -7,6 +8,8 @@ import author
 
 
 def main():
+    # Ensure database and tables exist before any operations
+    init_db()
     #Run the main CLI loop for authentication and role-based menus
     while True:
         print("LIBRARY MANAGEMENT SYSTEM")

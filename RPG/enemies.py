@@ -1,4 +1,5 @@
 class Enemy:
+    # Enemy template that scales up based on player level
     def __init__(self, name, region, min_lvl, max_lvl, base_hp, base_atk, base_def, base_exp, base_gold):
         self.name = name
         self.region = region
@@ -18,6 +19,7 @@ class Enemy:
         self.gold_reward = base_gold
 
     def scale_to_level(self, player_level):
+        # Adjust enemy HP, attack, defense, and rewards for the player's level
         self.level = max(self.min_lvl, min(self.max_lvl, player_level))
         factor = 1 + (self.level - 1) * 0.12
         self.max_hp = round(self.base_hp * factor)
@@ -29,6 +31,7 @@ class Enemy:
         return self
 
 
+# Enemies grouped by region and level range
 enemy_pool = {
     "Goblin": Enemy("Goblin", "Forest", 1, 10, 45, 8, 3, 25, 12),
     "Wolf": Enemy("Wolf", "Forest", 1, 10, 40, 10, 2, 22, 10),

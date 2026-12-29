@@ -3,6 +3,7 @@ from armor import Armor
 
 
 class Item:
+    # Quest item or material drop
     def __init__(self, name, category, price=0, description=""):
         self.name = name
         self.category = category  # "quest_item" or "material"
@@ -11,6 +12,7 @@ class Item:
 
 
 def add_item(player, item, qty=1):
+    # Put potions in potions dict, everything else in inventory list
     if getattr(item, "category", None) == "potion":
         player.potions[item.name] = player.potions.get(item.name, 0) + qty
     else:
@@ -18,6 +20,7 @@ def add_item(player, item, qty=1):
 
 
 def equip_item(player, item):
+    # Equip weapon or armor if player's level is high enough
     if player.level < item.required_level:
         print(f"Need Level {item.required_level}.")
         return
@@ -42,6 +45,7 @@ def equip_item(player, item):
 
 
 def unequip_item(player, slot):
+    # Unequip weapon or armor and put it back in inventory
     if slot == "weapon" and player.weapon:
         player.inventory.append(player.weapon)
         print(f"Unequipped {player.weapon.name}.")
@@ -58,6 +62,7 @@ def unequip_item(player, slot):
 
 
 def use_potion(player, name, potion_pool, active_buffs=None):
+    # Use a potion to heal HP/mana or apply a buff
     if player.potions.get(name, 0) <= 0 or name not in potion_pool:
         print("Potion not available.")
         return
@@ -85,6 +90,7 @@ def use_potion(player, name, potion_pool, active_buffs=None):
 
 
 def drop_item(player, index):
+    # Drop an item from inventory (quest items can't be dropped)
     if not (0 <= index < len(player.inventory)):
         print("Invalid choice.")
         return
@@ -97,6 +103,7 @@ def drop_item(player, index):
 
 
 def show_inventory(player, potion_pool=None):
+    # Inventory menu to equip, unequip, use potions, or drop items
     while True:
         print(f"\n=== {player.name}'s Inventory | Gold: {player.gold} ===")
         print(f"Weapon: {player.weapon.name if player.weapon else 'None'}")
@@ -119,7 +126,17 @@ def show_inventory(player, potion_pool=None):
         elif choice == "2":
             unequip_item(player, input("weapon/armor: ").strip().lower())
         elif choice == "3" and potion_pool:
-            use_potion(player, input("Potion name: ").strip(), potion_pool)
+            if not player.potions:
+                print("No potions!")
+                continue
+            pnames = list(player.potions.keys())
+            for i, n in enumerate(pnames, 1):
+                print(f"  {i}. {n} x{player.potions[n]}")
+            idx = input("Potion #: ").strip()
+            if idx.isdigit() and 1 <= int(idx) <= len(pnames):
+                use_potion(player, pnames[int(idx) - 1], potion_pool)
+            else:
+                print("Invalid choice.")
         elif choice == "4":
             idx = input("Item #: ")
             if idx.isdigit():

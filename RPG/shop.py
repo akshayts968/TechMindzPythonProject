@@ -5,10 +5,12 @@ SELL_RATIO = 0.5
 
 
 def get_sell_price(item):
+    # Sell price is half of the buy price
     return max(1, round(item.price * SELL_RATIO))
 
 
 def buy(player, pool, title):
+    # Show items in a shop category and let player buy one
     items = list(pool.values())
     print(f"\n=== {title} | Gold: {player.gold} ===")
     for i, item in enumerate(items, 1):
@@ -38,6 +40,7 @@ def buy(player, pool, title):
 
 
 def sell(player, potion_pool=None):
+    # Let player sell items or potions for gold
     items = []
     for x in player.inventory:
         if type(x) is Weapon or type(x) is Armor:
@@ -74,6 +77,7 @@ def sell(player, potion_pool=None):
 
 
 def village_shop(player, potion_pool=None):
+    # Village shop menu for buying and selling
     while True:
         choice = input(f"\n=== Shop | Gold: {player.gold} ===\n1.Weapons  2.Armor  3.Potions  4.Sell  5.Exit\n> ").strip()
         if choice == "1":

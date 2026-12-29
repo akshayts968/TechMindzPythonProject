@@ -2,6 +2,7 @@ import random
 
 
 class Boss:
+    # Boss enemy with healing, crits, and a special attack every 3 turns
     def __init__(self, name, region, level, max_hp, attack, defence, skills, special_name, exp_reward, gold_reward):
         self.name = name
         self.region = region
@@ -18,7 +19,8 @@ class Boss:
         self.healed_once = False
         self.crit_chance = 15
 
-    def take_turn(self, player):
+    def take_turn(self, player, defending=False):
+        # Boss turn: heal once when low, special every 3 turns, else random skill
         self.turn_count += 1
 
         if not self.healed_once and self.hp <= self.max_hp * 0.35:
@@ -42,11 +44,15 @@ class Boss:
 
         arm_def = player.armour.defense_bonus if player.armour else 0
         dmg = max(1, round(raw - (player.defence + arm_def) * 0.5))
+        if defending:
+            dmg = max(1, round(dmg * 0.5))
         player.hp = max(0, player.hp - dmg)
         crit_txt = " (CRITICAL HIT!)" if is_crit else ""
-        print(f"{self.name} uses {label}{crit_txt} for {dmg} damage!")
+        def_txt = " (DEFENDED!)" if defending else ""
+        print(f"{self.name} uses {label}{crit_txt}{def_txt} for {dmg} damage!")
 
 
+# Bosses every 10 levels
 boss_pool = {
     10: Boss("Goblin King", "Forest", 10, 450, 24, 12, [("Club Smash", 1.2), ("Goblin Rush", 1.4)], "Royal Earthquake", 300, 250),
     20: Boss("Forest Guardian", "Cave", 20, 850, 38, 20, [("Vine Whip", 1.2), ("Root Trap", 1.4)], "Nature's Wrath", 650, 500),

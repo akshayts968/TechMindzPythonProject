@@ -16,7 +16,12 @@ from save_load import save_game, load_game
 
 
 def create_player():
-    name = input("Enter Player Name: ").strip()
+    # Ask for player name, pick class, and give starter items
+    name = ""
+    while not name:
+        name = input("Enter Player Name: ").strip()
+        if not name:
+            print("Player name cannot be empty.")
     class_map = {"1": Warrior, "2": Mage, "3": Archer, "4": Assassin}
     while True:
         choice = input("Choose Class:\n1. Warrior\n2. Mage\n3. Archer\n4. Assassin\n> ").strip()
@@ -32,6 +37,7 @@ def create_player():
 
 
 def game_loop(player, start_time):
+    # Main game loop after starting or loading a game
     while True:
         print(f"\n=== {player.name} | Lv.{player.level} {player.cls} | HP {player.hp}/{player.max_hp} | Mana {player.mana}/{player.max_mana} | Gold {player.gold} ===")
         action = input("1.Explore / World Map  2.Village Shop  3.Inventory  4.Save Game  5.Quit\n> ").strip()
@@ -78,6 +84,7 @@ def game_loop(player, start_time):
 
 
 def run():
+    # Start menu and game over handling
     while True:
         choice = main_menu()
         if choice == "1":
@@ -96,19 +103,26 @@ def run():
         else:
             continue
 
-        status = game_loop(player, start_time)
-        if status == "game_over":
-            gchoice = game_over_menu()
-            if gchoice == "1":
-                player = create_player()
-                start_time = time.time()
-                game_loop(player, start_time)
-            elif gchoice == "2":
-                player, elapsed = load_game()
-                if player:
-                    game_loop(player, time.time() - elapsed)
-            else:
+        while True:
+            status = game_loop(player, start_time)
+            if status != "game_over":
                 break
+            while True:
+                gchoice = game_over_menu()
+                if gchoice == "1":
+                    player = create_player()
+                    start_time = time.time()
+                    break
+                elif gchoice == "2":
+                    loaded_player, elapsed = load_game()
+                    if loaded_player:
+                        player = loaded_player
+                        start_time = time.time() - elapsed
+                        break
+                elif gchoice == "3":
+                    return
+                else:
+                    print("Invalid choice.")
 
 
 if __name__ == "__main__":

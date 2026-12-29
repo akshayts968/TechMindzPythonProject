@@ -1,4 +1,5 @@
 class Potion:
+    # Potion for healing, mana, or temporary buffs
     def __init__(self, name, price, hp_restore=0, mana_restore=0, buff_stat=None, buff_amount=0, duration=0):
         self.name = name
         self.category = "potion"
@@ -10,6 +11,7 @@ class Potion:
         self.duration = duration
 
 
+# All potions in the game
 potion_pool = {
     "Small Health Potion": Potion("Small Health Potion", 15, hp_restore=50),
     "Medium Health Potion": Potion("Medium Health Potion", 30, hp_restore=100),
