@@ -3,6 +3,7 @@ from auth.auth_db import admin_required
 
 conn = sqlite3.connect("library.db")
 cursor = conn.cursor()
+cursor.execute("PRAGMA foreign_keys = ON")
 
 
 @admin_required

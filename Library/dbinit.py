@@ -5,6 +5,7 @@ def init_db():
     """Initialize the SQLite database and create tables if they do not exist."""
     conn = sqlite3.connect("library.db")
     cursor = conn.cursor()
+    cursor.execute("PRAGMA foreign_keys = ON")
 
     # Users table storing admin and member accounts
     cursor.execute('''
@@ -43,6 +44,11 @@ def init_db():
         FOREIGN KEY (book_id) REFERENCES books(book_id)
     )
     """)
+
+    # Create admin if not
+    cursor.execute("SELECT * FROM users WHERE username = 'admin'")
+    if cursor.fetchone() is None:
+        cursor.execute("INSERT INTO users (username, password, role) VALUES ('admin', 'admin123', 'admin')")
 
     conn.commit()
     conn.close()

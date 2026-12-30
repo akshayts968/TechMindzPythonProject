@@ -3,6 +3,7 @@ import author
 
 conn = sqlite3.connect("library.db")
 cursor = conn.cursor()
+cursor.execute("PRAGMA foreign_keys = ON")
 
 
 def admin_required(func):

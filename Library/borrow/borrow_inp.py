@@ -5,22 +5,26 @@ from borrow.borrow_db import (
     my_borrow_history_db,
     return_book_db,
 )
+from auth.auth_db import admin_required, login_required
 
 
+@admin_required
 def view_all_borrow():
     """Display all borrow records."""
     borrow_records = view_all_borrow_db()
     if borrow_records:
         print("\nALL BORROW RECORDS")
+        print(borrow_records)
         print("-" * 80)
         for r in borrow_records:
-            ret_date = r[3] if r[3] else "Not returned"
-            print(f"Record ID: {r[0]} | User ID: {r[5]} | Book ID: {r[6]} | Borrowed: {r[1]} | Due: {r[2]} | Returned: {ret_date} | Status: {r[4]}")
+            ret_date = r[5] if r[5] else "Not returned"
+            print(f"Record ID: {r[0]} | User : {r[1]} | Book : {r[2]} | Borrowed: {r[3]} | Due: {r[4]} | Returned: {ret_date} | Status: {r[6]}")
         print("-" * 80)
     else:
         print("NO BORROW RECORDS")
 
 
+@login_required
 def borrow_book():
     """Prompt the user to borrow a book by ID or ISBN."""
     while True:
@@ -53,6 +57,7 @@ def borrow_book():
             print("Book not available as all copies are already borrowed.")
 
 
+@login_required
 def my_borrow_history():
     """Display borrow history for the currently logged-in member."""
     history = my_borrow_history_db()
@@ -67,6 +72,7 @@ def my_borrow_history():
         print("NO BORROW HISTORY")
 
 
+@login_required
 def return_book():
     """Prompt the member for a borrow record ID and return the book."""
     while True:
@@ -78,6 +84,8 @@ def return_book():
         print("\nMY BORROW HISTORY")
         print("-" * 80)
         for r in history:
+            if r[4]:
+                continue
             ret_date = r[4] if r[4] else "Not returned"
             print(f"Record ID: {r[0]} | Title: {r[1]} | Borrowed: {r[2]} | Due: {r[3]} | Returned: {ret_date} | Status: {r[5]}")
         print("-" * 80)

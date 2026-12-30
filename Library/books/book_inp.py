@@ -6,7 +6,7 @@ from books.book_db import (
     delete_book_db,
     search_book_db,
 )
-
+from auth.auth_db import admin_required,login_required
 
 def is_greater_than_zero(data):
     #Return True if data is a positive integer string.
@@ -27,7 +27,7 @@ def final_check():
         else:
             print("Entered Wrong Choice")
 
-
+@admin_required
 def add_book():
     #Collect book details from the user and save a new book.
     while True:
@@ -73,7 +73,7 @@ def add_book():
         elif status is None:
             print("Data has no value for Book")
 
-
+@login_required
 def view_all_books():
     #Display all books in the library.#
     books = view_all_books_db()
@@ -86,7 +86,7 @@ def view_all_books():
     else:
         print("No Books in the Library")
 
-
+@admin_required
 def update_book():
     #Prompt for a book ID or ISBN and update selected fields.
     while True:
@@ -162,7 +162,7 @@ def update_book():
             else:
                 print("Invalid choice.")
 
-
+@admin_required
 def delete_book():
     #Prompt for a book ID or ISBN and delete the matching book.
     while True:
@@ -182,7 +182,7 @@ def delete_book():
         else:
             print(f"You entered a Wrong {'Id' if status else 'ISBN'}")
 
-
+@login_required
 def search_book():
     #Search books by title, author, or ISBN.
     while True:

@@ -1,7 +1,9 @@
 import sqlite3
+from auth.auth_db import admin_required
 
 conn = sqlite3.connect("library.db")
 cursor = conn.cursor()
+cursor.execute("PRAGMA foreign_keys = ON")
 
 
 def is_book_exists_db(key, *args, **kwargs):
@@ -22,6 +24,7 @@ def is_book_exists_db(key, *args, **kwargs):
         return False
 
 
+@admin_required
 def add_book_db(book_data):
     #Insert a new book record into the books table.
     book_name = book_data.get("book_name")
@@ -64,6 +67,7 @@ def view_all_books_db():
         return False
 
 
+@admin_required
 def update_book_db(data, key, status):
     #Update selected fields of an existing book by book_id or ISBN.
     condition = "book_id" if status else "isbn"
@@ -93,6 +97,7 @@ def update_book_db(data, key, status):
         return False
 
 
+@admin_required
 def delete_book_db(key, status):
     #Delete a book record by book_id or ISBN.
     try:

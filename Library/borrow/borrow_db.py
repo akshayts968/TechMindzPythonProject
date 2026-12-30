@@ -1,17 +1,18 @@
 import sqlite3
 import author
-from auth.auth_db import login_required
+from auth.auth_db import admin_required, login_required
 
 conn = sqlite3.connect("library.db")
 cursor = conn.cursor()
+cursor.execute("PRAGMA foreign_keys = ON")
 
-
+@admin_required
 def view_all_borrow_db():
     """Return all rows from borrow_records, or False if empty."""
     try:
         cursor.execute(
             '''
-            SELECT * FROM borrow_records
+            SELECT br.record_id,u.username,b.title,br.borrow_date,br.due_date,br.return_date,br.status FROM borrow_records as br JOIN users as u ON br.user_id = u.user_id  JOIN books as b ON b.book_id = br.book_id
             '''
         )
         all_borrow = cursor.fetchall()
@@ -71,7 +72,7 @@ def borrow_book_db(key, status):
         print(f"An error occurred while borrowing the book: {e}")
         return False
 
-
+@login_required
 def borrow_book_available_db(key, status):
     """Check whether a book exists and has available copies."""
     col = "book_id" if status else "isbn"
